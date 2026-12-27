@@ -8,7 +8,7 @@ Made mainly for **CW**, also does SSB, and is meant for use in the field. Runs i
 > **State: working prototype, December 2026.** This page only presents the project: description, wiring and screenshots.
 > Firmware and program are not published yet.
 
-Web page: <https://simonrzz.github.io/qoke-100/>
+Web page: <https://simonrzz.github.io/QOke-100/>
 
 ## How it works
 
