@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QOKE-100 – QO-100 transceiver with ESP32-P4</title>
+<meta name="description" content="A CW and SSB transceiver for the QO-100 satellite, built from an ESP32-P4 and two LoRa chips, half or full duplex.">
+<style>
+:root{--bg:#101413;--panel:#171d1b;--line:#2c3632;--fg:#eef2f0;--dim:#a9b5b0;--acc:#4ade80}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,"Ubuntu Sans",Helvetica,Arial,sans-serif}
+main,header,footer{max-width:1040px;margin:0 auto;padding:0 20px}
+header{padding-top:56px}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.1;margin:0;letter-spacing:.01em}
+header p{font-size:1.2rem;max-width:44rem;margin:14px 0 28px}
+h2{color:var(--acc);font-size:1.4rem;margin:56px 0 12px}
+a{color:var(--acc)}
+img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.note{border-left:3px solid var(--acc);padding:4px 16px;color:var(--dim);margin:24px 0;max-width:48rem}
+dl{display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:10px 24px;margin:0}
+dt{font-weight:600}dd{margin:0;color:var(--dim)}
+ol{padding-left:1.4em}ul{padding-left:1.2em;margin:0}li{margin:7px 0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;align-items:start}
+figure{margin:0}figcaption{color:var(--dim);font-size:.95rem;margin-top:8px}
+.paper{background:#fff}
+footer{color:var(--dim);font-size:.95rem;margin-top:64px;padding-bottom:48px}
+footer p{border-top:1px solid var(--line);padding-top:20px}
+@media(max-width:560px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:12px}}
+</style>
+</head>
+<body>
+<header>
+<h1>QOKE-100</h1>
+<p>A transceiver for the QO-100 satellite, built from an ESP32-P4 and two LoRa chips. Made mainly for CW, also does SSB, and meant for the field. Half or full duplex.</p>
+<a href="img/main.png"><img src="img/main.png" width="1500" height="860" alt="Main window: waterfall with the beacon, CW, FT8 and SSB signals, transmit controls on the right"></a>
+</header>
+<main>
+<p class="note">Working prototype, December 2026. This page presents the project. Firmware and program are not published yet.</p>
+
+<h2>How it works</h2>
+<dl>
+<dt>ESP32-P4</dt><dd>controls everything, makes the transmit signal and sends the received spectrum to the PC</dd>
+<dt>LR2021</dt><dd>receives the LNB signal at 739.5 MHz as raw samples, and can transmit on 2.4 GHz</dd>
+<dt>SX1280</dt><dd>second transmitter on 2.4 GHz, for full duplex</dd>
+<dt>Si5351C and GPS</dt><dd>one clock for both radio chips, from a TCXO or an OCXO, steered by the pulse of the GPS</dd>
+<dt>PC program</dt><dd>waterfall, demodulation, logbook and settings, written in Python</dd>
+</dl>
+
+<h2>Half or full duplex</h2>
+<dl>
+<dt>Half duplex</dt><dd>The LR2021 receives and transmits, the SX1280 can be left out. The receiver pauses while transmitting.</dd>
+<dt>Full duplex</dt><dd>The SX1280 transmits while the LR2021 keeps receiving. You hear your own signal from the satellite.</dd>
+</dl>
+
+<h2>Always on frequency</h2>
+<p>The GPS steers the clock of both chips. The reference is a TCXO or, better, a 10 MHz OCXO. If the OCXO fails, the device changes to the TCXO by itself.</p>
+<p>LNBs drift by kilohertz. The receiver finds the CW beacon on 10489.500 MHz, recognises it by its keying and corrects the LNB all the time. The display then shows the true frequency.</p>
+
+<h2>Continuous transmission with the LR2021</h2>
+<p>The LR2021 is made for short packets. It can play raw samples, but at the rate needed for SSB a packet is over after about one second, and no register switches this limit off. QOKE-100 gets around it:</p>
+<ol>
+<li><b>The samples flow in while it transmits.</b> The ESP32-P4 refills the small buffer of the chip all the time.</li>
+<li><b>A small program of our own runs inside the LR2021.</b> It asks for the next block in time and starts the next packet the moment the old one ends. From outside this would be too slow.</li>
+<li><b>The rest is made up for.</b> Each restart costs 64 millionths of a second. The ESP32-P4 skips exactly this time in the signal and fades out and in for a millisecond, so nothing clicks.</li>
+</ol>
+<p>The result is practically uninterrupted SSB from a chip that has no SSB mode. The undocumented command behind it was found by <a href="https://github.com/SAMS0N1TE/lr2021-sdr">lr2021-sdr</a> and <a href="https://github.com/beala/lr2021-re">lr2021-re</a>.</p>
+
+<h2>What it can do</h2>
+<ul>
+<li>CW, the main purpose: keyer in the device, exact timing, soft edges, sidetone, narrow filters down to 50 Hz</li>
+<li>SSB with the microphone at the device or at the PC, with automatic level</li>
+<li>Show 125 kHz of the transponder at once (250 kHz with very short wiring), or all 500 kHz in steps</li>
+<li>Work in the field: paddle, microphone and headphones connect directly to the device. Display and rotary knob are still to come.</li>
+<li>Run with a PC over LAN or USB-C. The waterfall needs LAN.</li>
+<li>Work with WSJT-X and logging programs (CAT, ADIF)</li>
+<li>Measure and correct the distortion of its own transmitter, without measuring gear</li>
+<li>Help to aim the dish at the beacon</li>
+<li>FT8 and FT4, just for fun. This radio is built for the key.</li>
+</ul>
+
+<h2>Wiring</h2>
+<a href="img/wiring.svg"><img class="paper" src="img/wiring.svg" width="1900" height="1235" alt="Wiring diagram: clock, receiver, transmitter, power amplifier and pins of the ESP32-P4"></a>
+<p><b>Both LoRa modules need the external clock.</b> Remove the crystal or TCXO of the SX1280 module and feed 52 MHz into XTA. On the LR2021 module (Core2021) remove the crystal and also the single load capacitor at its XTA pad, then feed in 32 MHz.</p>
+<p class="note">Drawn from the notes of the prototype, no guarantee.</p>
+
+<h2>Screenshots</h2>
+<div class="shots">
+<figure><a href="img/ft8.png"><img src="img/ft8.png" alt="FT8 window with decoded messages"></a><figcaption>FT8 and FT4, a side job</figcaption></figure>
+<figure><a href="img/settings.png"><img src="img/settings.png" alt="Transmitter settings"></a><figcaption>Transmitter and power amplifier</figcaption></figure>
+<figure><a href="img/gps.png"><img src="img/gps.png" alt="GPS window"></a><figcaption>GPS keeps the frequency</figcaption></figure>
+<figure><a href="img/calibration.png"><img src="img/calibration.png" alt="Chip calibration with result table"></a><figcaption>One radio chip measures the other</figcaption></figure>
+</div>
+<p class="note">Signals and call signs in the pictures are made up.</p>
+
+<h2>Good to know</h2>
+<ul>
+<li>Transmitting needs an amateur radio licence, and nobody should be louder than the beacon.</li>
+<li>The device takes commands from the local network without a password. It must never be reachable from the internet.</li>
+</ul>
+</main>
+<footer><p><a href="https://github.com/SimonRZz/qoke-100">QOKE-100 on GitHub</a>. Licence: <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. The idea of SSB with an SX1280 comes from <a href="https://github.com/SP8ESA/QOkka-DSP">SP8ESA</a>.</p></footer>
+</body>
+</html>
