@@ -1,4 +1,4 @@
-# QOKE-100
+# QOke-100
 
 **A transceiver for the QO-100 narrowband transponder, built from an ESP32-P4 and two LoRa chips.**
 Made mainly for **CW**, also does SSB, and is meant for use in the field. Runs in half or full duplex.
@@ -37,7 +37,7 @@ The path is chosen in the settings, everything else stays the same.
 ### Continuous transmission with the LR2021
 
 The LR2021 is made for short packets. It can play raw I/Q samples, but after 65,534 bytes the packet is over, at the rate needed
-for SSB after about one second. No register switches this limit off. QOKE-100 gets around it:
+for SSB after about one second. No register switches this limit off. QOke-100 gets around it:
 
 1. **The samples flow in while it transmits.** The ESP32-P4 refills the small buffer of the chip in blocks, all the time.
 2. **A small program of our own runs inside the LR2021.** It asks for the next block in time and starts the next packet the

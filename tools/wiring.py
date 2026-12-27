@@ -137,7 +137,7 @@ def block(x, y, w, h, title, sub=()):
 
 e(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="DejaVu Sans, Arial, sans-serif">')
 e(f'<rect width="{W}" height="{H}" fill="white"/>')
-text(30, 40, "QOKE-100 – QO-100 transceiver with ESP32-P4: wiring", 24, weight="bold")
+text(30, 40, "QOke-100 – QO-100 transceiver with ESP32-P4: wiring", 24, weight="bold")
 text(30, 64, "Modules as blocks. Yellow flags = connection to the ESP32-P4 pin of that name. State: December 2026, prototype.", 14, col="#444")
 
 # clock

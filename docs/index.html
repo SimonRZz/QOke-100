@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QOKE-100 – QO-100 transceiver with ESP32-P4</title>
+<title>QOke-100 – QO-100 transceiver with ESP32-P4</title>
 <meta name="description" content="A CW and SSB transceiver for the QO-100 satellite, built from an ESP32-P4 and two LoRa chips, half or full duplex.">
 <style>
 :root{--bg:#101413;--panel:#171d1b;--line:#2c3632;--fg:#eef2f0;--dim:#a9b5b0;--acc:#4ade80}
@@ -30,7 +30,7 @@ footer p{border-top:1px solid var(--line);padding-top:20px}
 </head>
 <body>
 <header>
-<h1>QOKE-100</h1>
+<h1>QOke-100</h1>
 <p>A transceiver for the QO-100 satellite, built from an ESP32-P4 and two LoRa chips. Made mainly for CW, also does SSB, and meant for the field. Half or full duplex.</p>
 <a href="img/main.png"><img src="img/main.png" width="1500" height="860" alt="Main window: waterfall with the beacon, CW, FT8 and SSB signals, transmit controls on the right"></a>
 </header>
@@ -57,7 +57,7 @@ footer p{border-top:1px solid var(--line);padding-top:20px}
 <p>LNBs drift by kilohertz. The receiver finds the CW beacon on 10489.500 MHz, recognises it by its keying and corrects the LNB all the time. The display then shows the true frequency.</p>
 
 <h2>Continuous transmission with the LR2021</h2>
-<p>The LR2021 is made for short packets. It can play raw samples, but at the rate needed for SSB a packet is over after about one second, and no register switches this limit off. QOKE-100 gets around it:</p>
+<p>The LR2021 is made for short packets. It can play raw samples, but at the rate needed for SSB a packet is over after about one second, and no register switches this limit off. QOke-100 gets around it:</p>
 <ol>
 <li><b>The samples flow in while it transmits.</b> The ESP32-P4 refills the small buffer of the chip all the time.</li>
 <li><b>A small program of our own runs inside the LR2021.</b> It asks for the next block in time and starts the next packet the moment the old one ends. From outside this would be too slow.</li>
@@ -98,6 +98,6 @@ footer p{border-top:1px solid var(--line);padding-top:20px}
 <li>The device takes commands from the local network without a password. It must never be reachable from the internet.</li>
 </ul>
 </main>
-<footer><p><a href="https://github.com/SimonRZz/QOke-100">QOKE-100 on GitHub</a>. Licence: <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. The idea of SSB with an SX1280 comes from <a href="https://github.com/SP8ESA/QOkka-DSP">SP8ESA</a>.</p></footer>
+<footer><p><a href="https://github.com/SimonRZz/QOke-100">QOke-100 on GitHub</a>. Licence: <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. The idea of SSB with an SX1280 comes from <a href="https://github.com/SP8ESA/QOkka-DSP">SP8ESA</a>.</p></footer>
 </body>
 </html>
