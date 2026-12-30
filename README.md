@@ -5,9 +5,9 @@ Made mainly for **CW**, also does SSB, and is meant for use in the field. Runs i
 
 ![Main window](docs/img/main.png)
 
-> **State: working prototype, December 2026.** A first [firmware](FIRMWARE.md) is available as a binary.
-> **It runs, but not all functions are implemented yet, especially for field use without a PC.**
-> Source code and PC program are not published yet.
+> **State: working prototype, December 2026.** A first [firmware](FIRMWARE.md) (binary) and the [PC program](gui/README.md) (source) are available.
+> **They run, but not all functions are implemented yet, especially for field use without a PC.**
+> The source code of the firmware is not published yet.
 
 Web page: <https://simonrzz.github.io/QOke-100/>
 
@@ -19,7 +19,7 @@ Web page: <https://simonrzz.github.io/QOke-100/>
 | **LR2021** (Waveshare Core2021-HF) | receives the LNB signal at 739.5 MHz as raw I/Q samples, and can transmit on 2.4 GHz |
 | **SX1280** (20 mW module) | second transmitter on 2.4 GHz, for full duplex |
 | **Si5351C** | one clock for both radio chips, from a TCXO or an OCXO, steered by the 1 PPS of a GPS receiver |
-| **PC program** (Python) | waterfall, demodulation, logbook, settings |
+| [**PC program**](gui/README.md) (Python) | waterfall, demodulation, logbook, settings |
 
 ### Half or full duplex
 

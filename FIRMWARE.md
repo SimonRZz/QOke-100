@@ -7,7 +7,7 @@ Binary for the wiring shown in the [README](README.md#wiring). Tested on one pro
 A first start on a factory-new board has not been tried yet.
 
 **Needs:** Waveshare ESP32-P4-NANO with chip revision **3.1 or newer** (esptool prints the revision when it connects).
-The PC program is not published yet. Until then the device is controlled by text commands over USB-C (921600 baud) or TCP port 7300.
+Use it with the [PC program](https://github.com/SimonRZz/QOke-100/tree/main/gui). Text commands also work, over USB-C (921600 baud) or TCP port 7300.
 
 ## Flash
 
@@ -25,7 +25,7 @@ An update keeps the stored settings. `SHA256SUMS` holds the checksums.
 
 ## First start
 
-The transmitter is off after every start. Put a **50 Ω load** on every 2.4 GHz output first, and leave the power amplifier off.
+These commands can be typed into the console window of the PC program. The transmitter is off after every start. Put a **50 Ω load** on every 2.4 GHz output first, and leave the power amplifier off.
 
 | Command | Meaning |
 |---|---|
