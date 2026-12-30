@@ -35,7 +35,7 @@ footer p{border-top:1px solid var(--line);padding-top:20px}
 <a href="img/main.png"><img src="img/main.png" width="1500" height="860" alt="Main window: waterfall with the beacon, CW, FT8 and SSB signals, transmit controls on the right"></a>
 </header>
 <main>
-<p class="note">Working prototype, December 2026. This page presents the project. Firmware and program are not published yet.</p>
+<p class="note">Working prototype, December 2026. A first <a href="https://github.com/SimonRZz/QOke-100/blob/main/FIRMWARE.md">firmware</a> is available as a binary. <b>It runs, but not all functions are implemented yet, especially for field use without a PC.</b> Source code and PC program are not published yet.</p>
 
 <h2>How it works</h2>
 <dl>
@@ -53,10 +53,11 @@ footer p{border-top:1px solid var(--line);padding-top:20px}
 </dl>
 
 <h2>Always on frequency</h2>
-<p>The GPS steers the clock of both chips. The reference is a TCXO or, better, a 10 MHz OCXO. If the OCXO fails, the device changes to the TCXO by itself.</p>
-<p>LNBs drift by kilohertz. The receiver finds the CW beacon on 10489.500 MHz, recognises it by its keying and corrects the LNB all the time. The display then shows the true frequency.</p>
+<p>The GPS steers the clock of both chips. The reference is a TCXO or, as an option, a 10 MHz OCXO. If the OCXO fails, the device changes to the TCXO by itself.</p>
+<p><b>Stability:</b> once locked to GPS, the remaining clock error is about ±0.002 ppm, that is <b>±5 Hz at 2.4 GHz</b>, already with the TCXO. This is what the device itself measures against GPS.</p>
+<p><b>Beacon correction:</b> LNBs drift by kilohertz. The receiver finds the CW beacon on 10489.500 MHz, recognises it by its keying and corrects the LNB all the time. The display then shows the true frequency.</p>
 
-<h2>Continuous transmission with the LR2021</h2>
+<h2>Almost continuous transmission with the LR2021</h2>
 <p>The LR2021 is made for short packets. It can play raw samples, but at the rate needed for SSB a packet is over after about one second, and no register switches this limit off. QOke-100 gets around it:</p>
 <ol>
 <li><b>The samples flow in while it transmits.</b> The ESP32-P4 refills the small buffer of the chip all the time.</li>

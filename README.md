@@ -5,8 +5,9 @@ Made mainly for **CW**, also does SSB, and is meant for use in the field. Runs i
 
 ![Main window](docs/img/main.png)
 
-> **State: working prototype, December 2026.** This page only presents the project: description, wiring and screenshots.
-> Firmware and program are not published yet.
+> **State: working prototype, December 2026.** A first [firmware](FIRMWARE.md) is available as a binary.
+> **It runs, but not all functions are implemented yet, especially for field use without a PC.**
+> Source code and PC program are not published yet.
 
 Web page: <https://simonrzz.github.io/QOke-100/>
 
@@ -29,12 +30,15 @@ The path is chosen in the settings, everything else stays the same.
 
 ### Always on frequency
 
-- **Clock:** the GPS steers the Si5351C. Its reference is the 25 MHz TCXO on the board or, better, a **10 MHz OCXO**, doubled to
-  20 MHz by an ATtiny. If the OCXO fails, the device changes to the TCXO by itself.
+- **Clock:** the GPS steers the Si5351C. Its reference is the 25 MHz TCXO on the board or, as an **option, a 10 MHz OCXO**, doubled
+  to 20 MHz by an ATtiny. If the OCXO fails, the device changes to the TCXO by itself.
+- **Stability:** once locked to GPS, the remaining clock error is about **±0.002 ppm, that is ±5 Hz at 2.4 GHz**, already with the
+  TCXO. This is what the device itself measures against GPS. A steady test signal fed into the receiver stayed within 2 Hz for a
+  minute. With the TCXO, transmitting is blocked until GPS has locked.
 - **Beacon correction:** LNBs drift by kilohertz. The receiver finds the CW beacon on 10489.500 MHz, recognises it by its keying and
   corrects the LNB all the time. The display then shows the true frequency.
 
-### Continuous transmission with the LR2021
+### Almost continuous transmission with the LR2021
 
 The LR2021 is made for short packets. It can play raw I/Q samples, but after 65,534 bytes the packet is over, at the rate needed
 for SSB after about one second. No register switches this limit off. QOke-100 gets around it:
