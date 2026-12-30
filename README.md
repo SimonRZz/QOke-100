@@ -5,9 +5,9 @@ Made mainly for **CW**, also does SSB, and is meant for use in the field. Runs i
 
 ![Main window](docs/img/main.png)
 
-> **State: working prototype, December 2026.** A first [firmware](FIRMWARE.md) (binary) and the [PC program](gui/README.md) (source) are available.
+> **State: working prototype, December 2026.** A first [firmware](FIRMWARE.md) (binary and [source](firmware/README.md)) and the [PC program](gui/README.md) are available.
 > **They run, but not all functions are implemented yet, especially for field use without a PC.**
-> The source code of the firmware is not published yet.
+> How clean the signal is: [two-tone measurements](measurements/README.md).
 
 Web page: <https://simonrzz.github.io/QOke-100/>
 
@@ -82,6 +82,18 @@ The undocumented I/Q command was found by [lr2021-sdr](https://github.com/SAMS0N
 - **SX1280 (52 MHz):** remove the crystal or TCXO of the module and feed the clock into XTA.
 - **LR2021 (32 MHz):** remove the crystal of the Core2021 **and the single load capacitor at its XTA pad**. Pads A and D of the
   crystal are ground, B is XTA, C stays open.
+
+## Signal quality
+
+Two tones (700 and 1900 Hz), measured into a dummy load. The unwanted products are given in dB below a tone.
+
+| Transmitter | Worst IMD3 | Worst IMD5 |
+|---|---|---|
+| SX1280, 8 dBm peak, with predistortion | -41 dB | -42 dB |
+| LR2021, +3 dBm | -31 dB | -37 dB |
+| LR2021, +12 dBm | -35 dB | not noted |
+
+All results, also the bad ones, and the scripts: [measurements](measurements/README.md).
 
 ## Screenshots
 

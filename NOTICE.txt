@@ -6,6 +6,7 @@ QOke-100 firmware contains the following software of others:
 * esp_codec_dev 1.6.2, Espressif Systems, Apache License 2.0, https://components.espressif.com/components/espressif/esp_codec_dev
   Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
 * The idea and parts of the SSB modulator come from Kacper Kidala, SP8ESA, CC BY-NC 4.0, https://github.com/SP8ESA/QOkka-DSP
+* The characters of the display are rendered from DejaVu Sans Mono, https://dejavu-fonts.github.io/License.html
 * lr2021-sdr, https://github.com/SAMS0N1TE/lr2021-sdr, under this licence:
 
 MIT License

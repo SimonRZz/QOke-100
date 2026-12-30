@@ -9,6 +9,8 @@ A first start on a factory-new board has not been tried yet.
 **Needs:** Waveshare ESP32-P4-NANO with chip revision **3.1 or newer** (esptool prints the revision when it connects).
 Use it with the [PC program](https://github.com/SimonRZz/QOke-100/tree/main/gui). Text commands also work, over USB-C (921600 baud) or TCP port 7300.
 
+The source of exactly this version is in [firmware/](firmware/README.md).
+
 ## Flash
 
 Back up the original flash first if you want to return to it. Download the zip from the
